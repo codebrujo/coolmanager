@@ -49,9 +49,21 @@ systemctl status coolmanager.service
 - systemctl stop coolmanager
 - systemctl restart coolmanager
 
+### Fan switch history
+
+On every switch the script writes one line to stdout (`Fan on => 58'C` / `Fan off => 46'C`, visible in `journalctl -u coolmanager`) and the unix time of the switch to `fan_last_on` / `fan_last_off` in the state directory: `COOLMANAGER_STATE_DIR`, `/var/lib/coolmanager` by default. On a Pi booting from an SD card point it to an external disk with a systemd drop-in:
+
+```
+sudo systemctl edit coolmanager
+[Service]
+Environment=COOLMANAGER_STATE_DIR=/srv/storage/coolmanager
+```
+
+Thresholds: fan on at 58 °C, off at 46 °C.
+
 ### Service run parameters
 
-Write log:
+Also write switches to syslog:
 ./coolmanager.sh -l
 
 Write output if manually started:
