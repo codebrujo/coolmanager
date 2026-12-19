@@ -6,7 +6,7 @@ if [ "$1" == "-p" ]; then
    echo "$(date) @ $(hostname)"
    echo "-------------------------------------------"
 fi
-onTemp=53
+onTemp=58
 offTemp=46
 pin=15
 sleepTime=5
@@ -32,7 +32,7 @@ do
       fi
       if [ "$1" == "-l" ]; then
          echo "Fan off => $((cpuTemp/1000))'C"
-         logger -t $tag "Fan on => $((cpuTemp/1000))'C"
+         logger -t $tag "Fan off => $((cpuTemp/1000))'C"
       fi
       pinctrl set $pin op dl
    fi

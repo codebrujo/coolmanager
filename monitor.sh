@@ -6,7 +6,7 @@ echo "$(date) @ $(hostname)"
 echo "-------------------------------------------"
 pin=15
 sleepTime=5
-onTemp=53
+onTemp=58
 offTemp=46
 while true
 do
